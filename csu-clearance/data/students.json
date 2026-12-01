@@ -1,0 +1,5 @@
+{
+  "2023-0001": { "name": "Juan Dela Cruz", "course": "BS Information Technology, 4th year", "clearance": ["blk","ok","wait","ok","ok","blk","ok","ok"] },
+  "2023-0002": { "name": "Maria Santos", "course": "BS Civil Engineering, 4th year", "clearance": ["ok","ok","ok","ok","wait","ok","wait","blk"] },
+  "2022-0150": { "name": "Jose Ramos", "course": "BS Agriculture, 3rd year", "clearance": ["ok","wait","ok","wait","ok","ok","ok","ok"] }
+}

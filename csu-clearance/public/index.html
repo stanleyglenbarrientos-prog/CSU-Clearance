@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#146c2e"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="logo.png"><link rel="apple-touch-icon" href="logo.png"><title>CSU Student Clearance</title>
+<style>
+:root{--g:#146c2e;--g2:#0e5223;--gl:#e8f4ec;--r:#c62828;--rl:#fdeaea;--ink:#1d2a21;--mute:#667369;--line:#dde3de;--bg:#f6f8f6;--w:#fff;color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+h1,h2,h3{margin:0;line-height:1.25}
+button,input,select{font:inherit}
+:focus-visible{outline:3px solid #7bc48f;outline-offset:2px}
+.hide{display:none!important}
+/* login */
+.auth{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.login{width:100%;max-width:400px;background:var(--w);border:1px solid var(--line);border-radius:12px;padding:28px;text-align:center;box-shadow:0 4px 18px rgba(20,108,46,.08)}
+.login img{width:110px;height:110px;object-fit:contain}
+.login h1{font-size:1.25rem;color:var(--g);margin:8px 0 2px}
+.login .sub{color:var(--mute);margin:0 0 18px;font-size:.9rem}
+.tabs{display:flex;border-bottom:2px solid var(--line);margin-bottom:6px}
+.tabs button{flex:1;background:none;border:0;padding:10px;color:var(--mute);font-weight:600;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}
+.tabs button[aria-selected=true]{color:var(--g);border-color:var(--g)}
+form{text-align:left}
+label{display:block;font-weight:600;margin:14px 0 5px;font-size:.88rem}
+input,select{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+input:focus,select:focus{border-color:var(--g)}
+.btn{background:var(--g);color:#fff;border:0;border-radius:8px;padding:10px 16px;font-weight:600;cursor:pointer}
+.btn:hover{background:var(--g2)}
+.btn.full{width:100%;margin-top:18px;padding:12px}
+.btn.sm{padding:6px 12px;font-size:.85rem}
+.btn.out{background:#fff;color:var(--g);border:1.5px solid var(--g)}
+.btn.out:hover{background:var(--gl)}
+.btn.red{background:var(--r)}.btn.red:hover{background:#a31f1f}
+.btn:disabled{background:#c9d1cb;color:#fff;cursor:not-allowed}
+.msg{margin-top:14px;padding:10px 12px;border-radius:8px;font-size:.88rem;text-align:left}
+.msg.err{background:var(--rl);color:var(--r)}.msg.good{background:var(--gl);color:var(--g2)}
+.hint{color:var(--mute);font-size:.8rem;margin:16px 0 0;text-align:left}
+/* dash */
+header.top{background:var(--w);border-bottom:3px solid var(--g);display:flex;align-items:center;gap:12px;padding:10px 24px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+header.top img{width:44px;height:44px;object-fit:contain}
+header.top .t{flex:1;min-width:0}
+header.top b{color:var(--g);display:block}
+header.top small{color:var(--mute)}
+nav.tabs2{background:var(--w);border-bottom:1px solid var(--line);display:flex;gap:4px;padding:0 20px;overflow-x:auto}
+nav.tabs2 button{background:none;border:0;padding:12px 16px;font-weight:600;color:var(--mute);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+nav.tabs2 button[aria-selected=true]{color:var(--g);border-color:var(--g)}
+.badge{background:var(--r);color:#fff;border-radius:99px;font-size:.72rem;padding:1px 7px;margin-left:6px}
+main{max-width:980px;margin:0 auto;padding:22px 20px 48px}
+.card{background:var(--w);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+.card h3{font-size:1.05rem;margin-bottom:12px;color:var(--g2)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
+.stat{background:var(--w);border:1px solid var(--line);border-radius:10px;padding:16px}
+.stat b{font-size:1.9rem;display:block;line-height:1.1;color:var(--g)}
+.stat.bad b{color:var(--r)}
+.stat span,.mute{color:var(--mute);font-size:.85rem}
+.bar{height:10px;background:#e6ebe7;border-radius:6px;overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;background:var(--g);transition:width .4s}
+.bar.red i{background:var(--r)}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;padding:10px;border-top:1px solid var(--line);vertical-align:middle}
+th{color:var(--mute);font-weight:600;border-top:0;font-size:.82rem}
+td.a{text-align:right;white-space:nowrap}
+.pill{font-size:.76rem;font-weight:600;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.pill.ok{background:var(--gl);color:var(--g2)}.pill.wait{background:#eef0ee;color:var(--mute)}.pill.req{background:#e3f0fb;color:#1a5a99}.pill.blk{background:var(--rl);color:var(--r)}
+.blk-card{border:1.5px solid var(--r);border-radius:10px;background:#fff;margin-bottom:16px;overflow:hidden}
+.blk-card .hd{background:var(--rl);color:var(--r);padding:12px 16px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.blk-card .bd{padding:16px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.opt{border:1.5px solid var(--line);border-radius:10px;padding:14px}
+.opt h4{margin:0 0 4px;color:var(--g2)}
+.opt p{margin:0 0 12px;color:var(--mute);font-size:.88rem}
+.slip{background:var(--gl);border:1px dashed var(--g);border-radius:8px;padding:12px;margin:10px 0}
+.slip b{font-size:1.1rem;letter-spacing:.05em}
+.inl{display:flex;gap:8px;align-items:center;margin-top:10px}
+.inl select{width:auto}
+.tl{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 12px 14px}
+.tl li:before{content:"";position:absolute;left:-21px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--g)}
+.tl small{display:block;color:var(--mute)}
+.empty{text-align:center;color:var(--mute);padding:20px}
+@media(max-width:700px){.stats,.opts{grid-template-columns:1fr}header.top{padding:10px 14px}}
+input,select{font-size:16px}
+@media(max-width:700px){.btn{min-height:40px}.login{padding:22px 18px}thead{display:none}#tb tr{display:block;border-top:1px solid var(--line);padding:8px 0}#tb td{display:block;border:0;padding:3px 10px}#tb td.a{text-align:left;padding-top:6px}main{padding:16px 12px 40px}nav.tabs2{padding:0 6px}}
+@media print{header.top .btn,nav.tabs2,.btn{display:none!important}body{background:#fff}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<section id="auth" class="auth">
+  <div class="login">
+    <img src="logo.png" alt="Caraga State University seal">
+    <h1>Student Clearance System</h1>
+    <p class="sub">Caraga State University</p>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tLogin" aria-selected="true">Log in</button>
+      <button role="tab" id="tAct" aria-selected="false">Activate account</button>
+    </div>
+    <form id="fLogin">
+      <label for="lid">ID number</label><input id="lid" autocomplete="username" placeholder="e.g. 2023-0001" required>
+      <label for="lpw">Password</label><input id="lpw" type="password" autocomplete="current-password" required>
+      <button class="btn full" type="submit">Log in</button>
+    </form>
+    <form id="fAct" class="hide">
+      <label for="aid">ID number</label><input id="aid" autocomplete="username" placeholder="e.g. 2023-0001" required>
+      <label for="apw">Create password</label><input id="apw" type="password" autocomplete="new-password" minlength="6" required>
+      <label for="apw2">Confirm password</label><input id="apw2" type="password" autocomplete="new-password" minlength="6" required>
+      <button class="btn full" type="submit">Activate account</button>
+    </form>
+    <div id="amsg" role="alert"></div>
+    <p class="hint">Demo ID numbers: 2023-0001, 2023-0002, 2022-0150. Activate once, then log in with your ID number and password. Your account is saved on the server.</p>
+  </div>
+</section>
+
+<section id="dash" class="hide">
+  <header class="top">
+    <img src="logo.png" alt="">
+    <div class="t"><b id="hn"></b><small id="hs"></small></div>
+    <button class="btn out sm" id="out">Log out</button>
+  </header>
+  <nav class="tabs2" role="tablist">
+    <button role="tab" data-t="p1" aria-selected="true">Clearance</button>
+    <button role="tab" data-t="p2" aria-selected="false">Blocked <span class="badge" id="bb"></span></button>
+    <button role="tab" data-t="p3" aria-selected="false">History</button>
+  </nav>
+  <main>
+    <div id="p1">
+      <div class="stats">
+        <div class="stat"><b id="pct"></b><span id="ptxt"></span><div class="bar"><i id="pbar"></i></div></div>
+        <div class="stat"><b id="rem"></b><span>offices remaining</span></div>
+        <div class="stat bad"><b id="nb"></b><span>blocked clearance</span></div>
+      </div>
+      <div class="card"><h3>Offices</h3><div class="tw"><table><thead><tr><th>Office</th><th>Requirement</th><th>Status</th><th></th></tr></thead><tbody id="tb"></tbody></table></div></div>
+      <button class="btn" id="print" disabled>Print clearance form</button>
+      <span class="mute" id="pnote"></span>
+    </div>
+    <div id="p2" class="hide"><div id="blk"></div></div>
+    <div id="p3" class="hide">
+      <div class="card"><h3>Clearance history</h3><ul class="tl" id="hist"></ul></div>
+      <div class="card"><h3>Login history</h3><div class="tw"><table><thead><tr><th>Date and time</th><th>Device</th><th>Result</th></tr></thead><tbody id="logs"></tbody></table></div></div>
+    </div>
+  </main>
+</section>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const peso=n=>"\u20b1"+n.toLocaleString("en-PH");
+const now=()=>new Date().toLocaleString("en-PH",{dateStyle:"medium",timeStyle:"short",timeZone:"Asia/Manila"});
+const dev=()=>/Mobi|Android/i.test(navigator.userAgent)?"Mobile":"Computer";
+let U=null,T=null;try{T=sessionStorage.getItem("t")}catch(_){}
+async function api(m,u,b){const r=await fetch(u,{method:m,headers:{"Content-Type":"application/json",...(T?{Authorization:"Bearer "+T}:{})},body:b?JSON.stringify(b):undefined});const d=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(d.error||"Something went wrong");e.code=r.status;throw e}return d}
+function msg(t,ok){$("amsg").innerHTML=t?`<div class="msg ${ok?"good":"err"}">${esc(t)}</div>`:""}
+function authTab(a){$("tLogin").setAttribute("aria-selected",!a);$("tAct").setAttribute("aria-selected",a);$("fLogin").classList.toggle("hide",a);$("fAct").classList.toggle("hide",!a);msg("")}
+$("tLogin").onclick=()=>authTab(false);$("tAct").onclick=()=>authTab(true);
+$("fAct").onsubmit=async e=>{e.preventDefault();
+  if($("apw").value!==$("apw2").value)return msg("The two passwords do not match.");
+  try{await api("POST","/api/activate",{id:$("aid").value,password:$("apw").value});const id=$("aid").value.trim().toUpperCase();$("fAct").reset();authTab(false);$("lid").value=id;msg("Account activated and saved. Log in with your ID number and password.",true)}catch(x){msg(x.message)}};
+$("fLogin").onsubmit=async e=>{e.preventDefault();
+  try{const d=await api("POST","/api/login",{id:$("lid").value,password:$("lpw").value,device:dev()});T=d.token;try{sessionStorage.setItem("t",T)}catch(_){}enter(d.user)}catch(x){msg(x.message)}};
+function enter(u){U=u;$("fLogin").reset();msg("");$("auth").classList.add("hide");$("dash").classList.remove("hide");go("p1");render()}
+$("out").onclick=async()=>{try{await api("POST","/api/logout")}catch(_){}T=null;U=null;try{sessionStorage.removeItem("t")}catch(_){}$("dash").classList.add("hide");$("auth").classList.remove("hide")};
+document.querySelectorAll("nav.tabs2 button").forEach(b=>b.onclick=()=>go(b.dataset.t));
+function go(t){["p1","p2","p3"].forEach(x=>$(x).classList.toggle("hide",x!==t));document.querySelectorAll("nav.tabs2 button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));window.scrollTo(0,0)}
+$("print").onclick=()=>window.print();
+if(T)api("GET","/api/me").then(enter).catch(()=>{T=null;try{sessionStorage.removeItem("t")}catch(_){}});
+function pill(s){return {ok:'<span class="pill ok">Cleared</span>',blk:'<span class="pill blk">Blocked</span>',req:'<span class="pill req">Requested</span>',wait:'<span class="pill wait">Not yet cleared</span>'}[s]}
+const load=()=>U;
+function save(u,x){u.hist.unshift({t:now(),x});U=u;render();api("PUT","/api/me",{clr:u.clr,hist:u.hist}).catch(e=>{if(e.code===401)location.reload()})}
+
+function render(){
+  const u=U,r={n:U.name,c:U.course};
+  $("hn").textContent=r.n;$("hs").textContent=U.id+" · "+r.c;
+  const tot=u.clr.length,ok=u.clr.filter(c=>c.status==="ok").length,bl=u.clr.filter(c=>c.status==="blk");
+  $("pct").textContent=Math.round(ok/tot*100)+"%";$("pbar").style.width=ok/tot*100+"%";
+  $("ptxt").textContent=ok+" of "+tot+" offices cleared";$("rem").textContent=tot-ok;$("nb").textContent=bl.length;
+  $("bb").textContent=bl.length;$("bb").classList.toggle("hide",!bl.length);
+  $("print").disabled=ok<tot;$("pnote").textContent=ok<tot?" Available once every office is cleared.":"";
+  $("tb").innerHTML=u.clr.map((c,i)=>`<tr><td><b>${esc(c.name)}</b></td><td>${esc(c.status==="blk"?c.reason:c.req)}</td><td>${pill(c.status)}</td><td class="a">${c.status==="wait"?`<button class="btn out sm" data-a="req" data-i="${i}">Request clearance</button>`:c.status==="req"?`<button class="btn out sm" data-a="appr" data-i="${i}">Office approves (demo)</button>`:c.status==="blk"?`<button class="btn red sm" data-a="goblk">Unblock</button>`:""}</td></tr>`).join("");
+  $("blk").innerHTML=bl.length?bl.map(blkCard).join(""):'<div class="card empty"><b>No blocked clearance.</b><br>You have nothing to pay or clean.</div>';
+  $("hist").innerHTML=u.hist.map(h=>`<li>${esc(h.x)}<small>${esc(h.t)}</small></li>`).join("");
+  $("logs").innerHTML=u.logs.map(l=>`<tr><td>${esc(l.t)}</td><td>${l.d}</td><td>${l.r?'<span class="pill ok">Success</span>':'<span class="pill blk">Wrong password</span>'}</td></tr>`).join("");
+}
+function blkCard(c){const i=load().clr.indexOf(c),p=Math.min(100,c.done/c.hrs*100);
+  let body;
+  if(!c.method)body=`<p class="mute" style="margin:0">Choose one way to unblock this clearance.</p><div class="opts">
+    <div class="opt"><h4>Pay at the Registrar</h4><p>Pay ${peso(c.fee)} and the block is lifted once the Registrar confirms.</p><button class="btn sm" data-a="pay" data-i="${i}">Pay ${peso(c.fee)}</button></div>
+    <div class="opt"><h4>Cleaning service</h4><p>Render ${c.hrs} hours of cleaning work. Hours are logged each time you finish a shift.</p><button class="btn sm" data-a="clean" data-i="${i}">Render ${c.hrs} hours</button></div></div>`;
+  else if(c.method==="pay")body=`<h4 style="margin:0">Pay at the Registrar</h4><div class="slip">Payment slip<br><b>${c.slip}</b><br><span class="mute">Amount: ${peso(c.fee)}. Show this slip at the Registrar's cashier.</span></div>
+    <button class="btn sm" data-a="paid" data-i="${i}">Registrar confirms payment (demo)</button> <button class="btn out sm" data-a="chg" data-i="${i}">Change method</button>`;
+  else body=`<h4 style="margin:0">Cleaning service</h4><div class="bar red" style="margin-top:10px"><i style="width:${p}%"></i></div><div class="mute">${c.done} of ${c.hrs} hours rendered · ${Math.max(0,c.hrs-c.done)} hours to go</div>
+    <div class="inl"><select id="h${i}"><option>1</option><option>2</option><option>4</option></select><span class="mute">hours</span><button class="btn sm" data-a="hrs" data-i="${i}">Log hours (demo)</button>${c.done?"":`<button class="btn out sm" data-a="chg" data-i="${i}">Change method</button>`}</div>
+    ${c.wlog.length?`<div class="tw" style="margin-top:10px"><table><thead><tr><th>Date</th><th>Hours</th></tr></thead><tbody>${c.wlog.map(w=>`<tr><td>${esc(w.t)}</td><td>${w.h}</td></tr>`).join("")}</tbody></table></div>`:""}`;
+  return `<div class="blk-card"><div class="hd"><b>${esc(c.name)} · Blocked</b><span>${esc(c.reason)}</span></div><div class="bd">${body}</div></div>`}
+
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b||!U)return;
+  const a=b.dataset.a,i=+b.dataset.i,u=load(),c=u.clr[i];
+  if(a==="goblk")return go("p2");
+  if(a==="req"){c.status="req";save(u,`Requested clearance from ${c.name}`)}
+  if(a==="appr"){c.status="ok";save(u,`${c.name} cleared`)}
+  if(a==="pay"){c.method="pay";c.slip="PAY-"+Math.random().toString(36).slice(2,8).toUpperCase();save(u,`Chose to pay ${peso(c.fee)} at the Registrar for ${c.name}`)}
+  if(a==="clean"){c.method="clean";save(u,`Chose cleaning service (${c.hrs} hours) for ${c.name}`)}
+  if(a==="chg"){c.method=null;c.slip=null;save(u,`Changed unblock method for ${c.name}`)}
+  if(a==="paid"){c.status="ok";c.reason="";save(u,`Payment of ${peso(c.fee)} confirmed. ${c.name} unblocked and cleared`)}
+  if(a==="hrs"){const h=+$("h"+i).value;c.done+=h;c.wlog.unshift({t:now(),h});
+    if(c.done>=c.hrs){c.status="ok";c.reason="";save(u,`${c.hrs} cleaning hours completed. ${c.name} unblocked and cleared`)}else save(u,`${h} cleaning hour(s) logged for ${c.name} (${c.done}/${c.hrs})`)}
+});
+</script>
+</body>
+</html>
